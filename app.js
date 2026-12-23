@@ -111,7 +111,7 @@ if('IntersectionObserver'in window){near('900px 0px',boot);near('0px 0px -25% 0p
 ctl.addEventListener('submit',e=>e.preventDefault());
 ctl.addEventListener('input',e=>{if(e.target.id==='zoom')pos.z=e.target.value/100;if(e.target.id==='up')pos.y=-e.target.value;if(e.target.id==='side')pos.x=+e.target.value;if(e.target.id!=='file')ask4()});
 const zoomw=$('#zoomw'),back=$('#back'),file=$('#file'),lab=$('.up span');
-const mine=on=>{zoomw.hidden=back.hidden=!on;stage.classList.toggle('drag',on);lab.lastChild.textContent=on?'Заменить фото':'Поставить своё фото'};
+const mine=on=>{zoomw.hidden=back.hidden=!on;stage.classList.toggle('drag',on);lab.lastChild.textContent=on?'Заменить фото':'Добавить фото близкого'};
 file.addEventListener('change',async()=>{const f=file.files[0];if(!f)return;const u=URL.createObjectURL(f),up=$('.up');up.classList.add('busy');try{const i=await load(u);await new Promise(r=>setTimeout(r,60));const k=Math.min(1,900/Math.max(i.width,i.height));own=await toMap(i,Math.max(1,Math.round(i.width*k)),Math.max(1,Math.round(i.height*k)),true);pos={x:0,y:0,z:1};$('#zoom').value=100;$('#up').value=$('#side').value=0;mine(true);engrave();if(matchMedia('(max-width:1000px)').matches)stage.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})}catch{lab.lastChild.textContent='Это фото не открылось, попробуйте другое'}up.classList.remove('busy');URL.revokeObjectURL(u);file.value=''});
 /* кнопка исчезает вместе со своим фото, фокус отдаём полю рядом, иначе с клавиатуры он падает в начало страницы */
 back.addEventListener('click',()=>{own=null;mine(false);file.focus({preventScroll:true});engrave()});
